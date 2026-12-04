@@ -16,12 +16,9 @@
     --text:#1A1208; --text-mid:#5A5040; --text-light:#9A9080;
   }
   html { scroll-behavior:smooth; }
-  body { font-family:'Jost',sans-serif; background:var(--white); color:var(--text); overflow-x:hidden; cursor:none; }
+  body { font-family:'Jost',sans-serif; background:var(--white); color:var(--text); overflow-x:hidden; }
   a:focus-visible, button:focus-visible { outline:2px solid var(--gold); outline-offset:4px; }
 
-  #cursorDot { width:6px; height:6px; background:var(--gold); border-radius:50%; position:fixed; top:0; left:0; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); }
-  #cursorRing { width:30px; height:30px; border:1px solid var(--gold); border-radius:50%; position:fixed; top:0; left:0; pointer-events:none; z-index:9998; transform:translate(-50%,-50%); transition:width .3s,height .3s,opacity .3s; opacity:.4; }
-  @media (hover:none) { body { cursor:auto; } #cursorDot,#cursorRing { display:none; } }
 
   /* NAV — matches products.html */
   nav { position:fixed; top:0; left:0; right:0; z-index:200; display:flex; align-items:center; justify-content:space-between; padding:30px 72px; background:rgba(255,255,255,.96); backdrop-filter:blur(16px); box-shadow:0 1px 0 var(--gold-line); transition:padding .4s; }
@@ -48,11 +45,11 @@
   .page-header-title em { font-style:italic; color:var(--gold); }
   .page-header-sub { font-size:14px; font-weight:300; color:var(--text-light); letter-spacing:.04em; max-width:480px; margin:0 auto 40px; line-height:1.8; }
 
-  .btn-gold { display:inline-flex; align-items:center; gap:12px; font-size:10px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--white); background:var(--gold); padding:17px 40px; text-decoration:none; transition:background .3s; border:none; cursor:none; }
+  .btn-gold { display:inline-flex; align-items:center; gap:12px; font-size:10px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--white); background:var(--gold); padding:17px 40px; text-decoration:none; transition:background .3s; border:none; }
   .btn-gold::after { content:"→"; font-size:13px; letter-spacing:0; transition:transform .3s; }
   .btn-gold:hover { background:var(--gold-lt); }
   .btn-gold:hover::after { transform:translateX(4px); }
-  .btn-outline { display:inline-flex; align-items:center; gap:12px; font-size:10px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--text); border:1px solid var(--text); padding:17px 40px; text-decoration:none; transition:background .3s,color .3s; cursor:none; }
+  .btn-outline { display:inline-flex; align-items:center; gap:12px; font-size:10px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--text); border:1px solid var(--text); padding:17px 40px; text-decoration:none; transition:background .3s,color .3s; }
   .btn-outline::after { content:"→"; font-size:13px; letter-spacing:0; transition:transform .3s; }
   .btn-outline:hover { background:var(--text); color:var(--white); }
   .btn-outline:hover::after { transform:translateX(4px); }
@@ -164,23 +161,34 @@
     .reveal { opacity:1; transform:none; }
     .tally-mark { transform:scaleY(1); }
   }
+html { scroll-padding-top: 104px; }
+@media(max-width:900px) { .reveal,.reveal-left,.reveal-right { opacity:1 !important; transform:none !important; transition:none !important; } }
+@media(hover:none), (pointer:coarse) { .off-card:hover .off-card-img { transform:none; } .deck-preview .preview-hint { opacity:1; } }
+.zf-pop__close, .modal-close { min-height:44px; min-width:44px; }
+:focus-visible { outline: 3px solid #6b5128; outline-offset: 4px; }
+.mobile-navigation { display:none; position:relative; color:#332717; }
+.mobile-navigation summary { display:grid; place-items:center; min-height:44px; min-width:56px; padding:0 8px; background:#fcfaf6; border:1px solid #94774b; cursor:pointer; list-style:none; }
+.mobile-navigation summary::-webkit-details-marker { display:none; }
+.mobile-navigation-links { position:absolute; inset-inline-end:0; top:calc(100% + 8px); width:min(18rem, calc(100vw - 40px)); max-height:calc(100vh - 104px); max-height:calc(100dvh - 104px); overflow:auto; overscroll-behavior:contain; padding:8px; background:#fcfaf6; border:1px solid #94774b; box-shadow:0 8px 24px #33271733; }
+.mobile-navigation-links a { display:flex; align-items:center; min-height:44px; padding:8px 12px; color:#332717 !important; text-decoration:underline; text-underline-offset:3px; letter-spacing:normal; }
+@media(max-width:1100px) { #mainNav .nav-links, #mainNav .nav-cta { display:none; } #mainNav { padding-inline:20px; gap:12px; } .mobile-navigation { display:block; } html { scroll-padding-top: 96px; } }
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto !important; } .reveal,.reveal-left,.reveal-right { transition:none !important; opacity:1 !important; transform:none !important; } }
 </style>
 </head>
 <body>
 
-<div id="cursorDot"></div>
-<div id="cursorRing"></div>
 
-<nav id="mainNav">
-  <a class="nav-logo" href="index.html">Zahra Fannane</a>
+<nav id="mainNav" aria-label="Main navigation">
+  <a class="nav-logo" href="/">Zahra Fannane</a>
   <ul class="nav-links">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="index.html#offerings">Offerings</a></li>
-    <li><a href="index.html#about">About</a></li>
-    <li><a href="products.html">Products</a></li>
-    <li><a href="trust-yourself.html" class="active">Coaching</a></li>
+    <li><a href="/">Home</a></li>
+    <li><a href="/#offerings">Offerings</a></li>
+    <li><a href="/#about">About</a></li>
+    <li><a href="/products.html">Products</a></li>
+    <li><a href="/coaching.html" class="active">Coaching</a></li>
   </ul>
   <a class="nav-cta" href="https://calendly.com/zahrafannanecoach/discovery-call" target="_blank" rel="noopener">Work with Zahra</a>
+<details class="mobile-navigation"><summary>Menu</summary><div class="mobile-navigation-links"><a href="/">Home</a><a href="/#offerings">Offerings</a><a href="/#about">About</a><a href="/products.html">Products</a><a href="/inner-edit.html">The Inner Edit</a><a href="/coaching.html">Coaching</a><a href="/#contact">Contact</a></div></details>
 </nav>
 
 <!-- HERO -->
@@ -305,20 +313,11 @@
 <footer>
   <div class="footer-bottom">
     <span class="footer-copy">© 2026 Zahra Fannane LLC. All rights reserved.</span>
-    <a class="footer-back" href="index.html">← Back to main site</a>
+    <a class="footer-back" href="/">← Back to main site</a>
   </div>
 </footer>
 
 <script>
-  const dot=document.getElementById("cursorDot"),ring=document.getElementById("cursorRing");
-  let mx=0,my=0,rx=0,ry=0;
-  document.addEventListener("mousemove",e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+"px";dot.style.top=my+"px";});
-  (function anim(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;ring.style.left=rx+"px";ring.style.top=ry+"px";requestAnimationFrame(anim);})();
-  document.querySelectorAll("a,button").forEach(el=>{
-    el.addEventListener("mouseenter",()=>{ring.style.width="50px";ring.style.height="50px";ring.style.opacity="1";});
-    el.addEventListener("mouseleave",()=>{ring.style.width="30px";ring.style.height="30px";ring.style.opacity=".4";});
-  });
-
   const nav=document.getElementById("mainNav");
   window.addEventListener("scroll",()=>nav.classList.toggle("scrolled",window.scrollY>60));
 
@@ -328,5 +327,17 @@
   document.querySelectorAll(".reveal").forEach((el,i)=>{ el.style.transitionDelay=(i%7)*40+"ms"; obs.observe(el); });
 </script>
 
+<script>
+(() => {
+  const menu = document.querySelector(".mobile-navigation");
+  if (!menu) return;
+  menu.addEventListener("click", event => { if (event.target.closest("a")) menu.open = false; });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); }
+  });
+  document.addEventListener("pointerdown", event => { if (menu.open && !menu.contains(event.target)) menu.open = false; });
+  window.matchMedia("(max-width:1100px)").addEventListener?.("change", () => { menu.open = false; });
+})();
+</script>
 </body>
 </html>

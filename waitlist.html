@@ -26,14 +26,11 @@
     background: var(--offwhite);
     color: var(--text);
     overflow-x: hidden;
-    cursor: none;
     min-height: 100vh;
     display: flex; flex-direction: column;
   }
 
   /* CURSOR */
-  #cursorDot { width:6px; height:6px; background:var(--gold); border-radius:50%; position:fixed; top:0; left:0; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); }
-  #cursorRing { width:30px; height:30px; border:1px solid var(--gold); border-radius:50%; position:fixed; top:0; left:0; pointer-events:none; z-index:9998; transform:translate(-50%,-50%); transition:width .3s,height .3s,opacity .3s; opacity:.4; }
 
   /* NAV */
   nav {
@@ -140,7 +137,6 @@
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23B8922A'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 16px center;
-    cursor: none;
   }
   .form-select:focus { border-color:var(--gold); }
 
@@ -149,7 +145,7 @@
     font-size: 11px; font-weight:600; letter-spacing:.24em;
     text-transform: uppercase; color:var(--white);
     background: var(--text); border:none;
-    padding: 18px; cursor:none;
+    padding: 18px;
     font-family: 'Jost', sans-serif;
     transition: background .3s; margin-top:8px;
   }
@@ -194,13 +190,11 @@
 </head>
 <body>
 
-<div id="cursorDot"></div>
-<div id="cursorRing"></div>
 
 <!-- NAV -->
-<nav>
+<nav aria-label="Main navigation">
   <a class="nav-logo" href="index.html">Zahra Fannane</a>
-  <a class="nav-back" href="method.html">The Method</a>
+  <a class="nav-back" href="/#offerings">Offerings</a>
 </nav>
 
 <!-- MAIN -->
@@ -299,16 +293,6 @@
 </footer>
 
 <script>
-  // Cursor
-  const dot=document.getElementById('cursorDot'),ring=document.getElementById('cursorRing');
-  let mx=0,my=0,rx=0,ry=0;
-  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px';});
-  (function anim(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(anim);})();
-  document.querySelectorAll('a,button,select').forEach(el=>{
-    el.addEventListener('mouseenter',()=>{ring.style.width='50px';ring.style.height='50px';ring.style.opacity='1';});
-    el.addEventListener('mouseleave',()=>{ring.style.width='30px';ring.style.height='30px';ring.style.opacity='.4';});
-  });
-
   function submitWaitlist() {
     const firstName = document.getElementById('firstName').value;
     const lastName = document.getElementById('lastName').value;
