@@ -646,10 +646,7 @@ html { scroll-padding-top: 104px; }
       const message = document.getElementById("message").value;
       if (!firstName || !email || !message) { alert("Please fill in all required fields."); return; }
       const subject = encodeURIComponent("Get in Touch — " + firstName + " " + lastName);
-      const body = encodeURIComponent("Name: " + firstName + " " + lastName + "
-" + "Email: " + email + "
-
-" + message);
+      const body = encodeURIComponent("Name: " + firstName + " " + lastName + "\n" + "Email: " + email + "\n\n" + message);
       window.location.href = "mailto:contact@zahrafannane.com?subject=" + subject + "&body=" + body;
     }
     </script>
