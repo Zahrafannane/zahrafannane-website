@@ -17,10 +17,8 @@
     --plum:#5E2B3C; --ink:#2E1B24; --rose-line:rgba(149,105,122,.22);
   }
   html { scroll-behavior:smooth; }
-  body { font-family:'Jost',sans-serif; background:var(--white); color:var(--text); overflow-x:hidden; cursor:none; }
+  body { font-family:'Jost',sans-serif; background:var(--white); color:var(--text); overflow-x:hidden; }
 
-  #cursorDot { width:6px; height:6px; background:var(--gold); border-radius:50%; position:fixed; top:0; left:0; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); }
-  #cursorRing { width:30px; height:30px; border:1px solid var(--gold); border-radius:50%; position:fixed; top:0; left:0; pointer-events:none; z-index:9998; transform:translate(-50%,-50%); transition:width .3s,height .3s,opacity .3s; opacity:.4; }
 
   nav { position:fixed; top:0; left:0; right:0; z-index:200; display:flex; align-items:center; justify-content:space-between; padding:30px 72px; background:rgba(255,255,255,.96); backdrop-filter:blur(16px); box-shadow:0 1px 0 var(--gold-line); transition:padding .4s; }
   nav.scrolled { padding:16px 72px; }
@@ -156,16 +154,16 @@
   .product-price { font-family:'Cormorant Garamond',serif; font-size:48px; font-weight:300; color:var(--text); line-height:1; }
   .product-price sup { font-size:22px; vertical-align:super; color:var(--gold); }
   .product-price-label { font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--text-light); margin-top:4px; }
-  .btn-buy { display:inline-flex; align-items:center; gap:12px; font-size:10px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--white); background:var(--gold); padding:17px 40px; text-decoration:none; transition:background .3s; border:none; cursor:none; }
+  .btn-buy { display:inline-flex; align-items:center; gap:12px; font-size:10px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--white); background:var(--gold); padding:17px 40px; text-decoration:none; transition:background .3s; border:none; }
   .btn-buy::after { content:"→"; font-size:13px; letter-spacing:0; transition:transform .3s; }
   .btn-buy:hover { background:var(--gold-lt); }
   .btn-buy:hover::after { transform:translateX(4px); }
-  .btn-buy-outline-dark { display:inline-flex; align-items:center; gap:12px; font-size:10px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--text); border:1px solid var(--text); padding:17px 40px; text-decoration:none; transition:background .3s,color .3s; cursor:none; }
+  .btn-buy-outline-dark { display:inline-flex; align-items:center; gap:12px; font-size:10px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--text); border:1px solid var(--text); padding:17px 40px; text-decoration:none; transition:background .3s,color .3s; }
   .btn-buy-outline-dark::after { content:"→"; font-size:13px; letter-spacing:0; transition:transform .3s; }
   .btn-buy-outline-dark:hover { background:var(--text); color:var(--white); }
   .btn-buy-outline-dark:hover::after { transform:translateX(4px); }
   .product-divider { width:1px; height:48px; background:var(--gold-line); margin:0 8px; }
-  .btn-preview { display:inline-flex; align-items:center; gap:8px; font-size:10px; font-weight:500; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); text-decoration:none; background:none; border:none; cursor:none; padding:0; transition:opacity .3s; margin-top:20px; }
+  .btn-preview { display:inline-flex; align-items:center; gap:8px; font-size:10px; font-weight:500; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); text-decoration:none; background:none; border:none; padding:0; transition:opacity .3s; margin-top:20px; }
   .btn-preview:hover { opacity:.7; }
   .btn-preview::before { content:"◎"; font-size:12px; }
 
@@ -176,7 +174,7 @@
   .modal-overlay.open { opacity:1; pointer-events:all; }
   .modal { background:var(--white); max-width:1080px; width:100%; margin:auto; position:relative; transform:translateY(20px); transition:transform .4s ease; }
   .modal-overlay.open .modal { transform:translateY(0); }
-  .modal-close { position:absolute; top:20px; right:24px; font-size:20px; color:var(--text-light); cursor:none; background:none; border:none; line-height:1; transition:color .3s; z-index:10; font-family:'Cormorant Garamond',serif; }
+  .modal-close { position:absolute; top:20px; right:24px; font-size:20px; color:var(--text-light); background:none; border:none; line-height:1; transition:color .3s; z-index:10; font-family:'Cormorant Garamond',serif; }
   .modal-close:hover { color:var(--gold); }
   .modal-header { padding:52px 52px 0; }
   .modal-title { font-family:'Cormorant Garamond',serif; font-size:36px; font-weight:300; color:var(--text); margin-bottom:6px; }
@@ -184,7 +182,7 @@
   .modal-subtitle { font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--text-light); margin-bottom:36px; }
   .tabs-bar { display:flex; gap:0; border-bottom:1px solid var(--gold-line); overflow-x:auto; padding:0 52px; scrollbar-width:none; }
   .tabs-bar::-webkit-scrollbar { display:none; }
-  .tab-btn { font-size:10px; font-weight:500; letter-spacing:.2em; text-transform:uppercase; color:var(--text-light); background:none; border:none; border-bottom:2px solid transparent; padding:14px 20px; cursor:none; white-space:nowrap; transition:color .3s,border-color .3s; display:flex; align-items:center; gap:8px; }
+  .tab-btn { font-size:10px; font-weight:500; letter-spacing:.2em; text-transform:uppercase; color:var(--text-light); background:none; border:none; border-bottom:2px solid transparent; padding:14px 20px; white-space:nowrap; transition:color .3s,border-color .3s; display:flex; align-items:center; gap:8px; }
   .tab-btn:hover { color:var(--gold); }
   .tab-btn.active { color:var(--gold); border-bottom-color:var(--gold); }
   .tab-count { font-size:9px; background:var(--gold-pale); color:var(--gold); padding:2px 7px; border-radius:10px; font-weight:600; }
@@ -236,22 +234,33 @@
     .modal-header,.tabs-bar,.tab-content,.modal-cta { padding-left:20px; padding-right:20px; }
     .footer-bottom { padding:0 28px; flex-direction:column; gap:16px; text-align:center; }
   }
+html { scroll-padding-top: 104px; }
+@media(max-width:900px) { .reveal,.reveal-left,.reveal-right { opacity:1 !important; transform:none !important; transition:none !important; } }
+@media(hover:none), (pointer:coarse) { .off-card:hover .off-card-img { transform:none; } .deck-preview .preview-hint { opacity:1; } }
+.zf-pop__close, .modal-close { min-height:44px; min-width:44px; }
+:focus-visible { outline: 3px solid #6b5128; outline-offset: 4px; }
+.mobile-navigation { display:none; position:relative; color:#332717; }
+.mobile-navigation summary { display:grid; place-items:center; min-height:44px; min-width:56px; padding:0 8px; background:#fcfaf6; border:1px solid #94774b; cursor:pointer; list-style:none; }
+.mobile-navigation summary::-webkit-details-marker { display:none; }
+.mobile-navigation-links { position:absolute; inset-inline-end:0; top:calc(100% + 8px); width:min(18rem, calc(100vw - 40px)); max-height:calc(100vh - 104px); max-height:calc(100dvh - 104px); overflow:auto; overscroll-behavior:contain; padding:8px; background:#fcfaf6; border:1px solid #94774b; box-shadow:0 8px 24px #33271733; }
+.mobile-navigation-links a { display:flex; align-items:center; min-height:44px; padding:8px 12px; color:#332717 !important; text-decoration:underline; text-underline-offset:3px; letter-spacing:normal; }
+@media(max-width:1100px) { #mainNav .nav-links, #mainNav .nav-cta { display:none; } #mainNav { padding-inline:20px; gap:12px; } .mobile-navigation { display:block; } html { scroll-padding-top: 96px; } }
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto !important; } .reveal,.reveal-left,.reveal-right { transition:none !important; opacity:1 !important; transform:none !important; } }
 </style>
 </head>
 <body>
 
-<div id="cursorDot"></div>
-<div id="cursorRing"></div>
 
-<nav id="mainNav">
-  <a class="nav-logo" href="index.html">Zahra Fannane</a>
+<nav id="mainNav" aria-label="Main navigation">
+  <a class="nav-logo" href="/">Zahra Fannane</a>
   <ul class="nav-links">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="index.html#offerings">Offerings</a></li>
-    <li><a href="index.html#about">About</a></li>
-    <li><a href="products.html" class="active">Products</a></li>
+    <li><a href="/">Home</a></li>
+    <li><a href="/#offerings">Offerings</a></li>
+    <li><a href="/#about">About</a></li>
+    <li><a href="/products.html" class="active">Products</a></li>
   </ul>
   <a class="nav-cta" href="https://calendly.com/zahrafannanecoach/discovery-call" target="_blank">Work with Zahra</a>
+<details class="mobile-navigation"><summary>Menu</summary><div class="mobile-navigation-links"><a href="/">Home</a><a href="/#offerings">Offerings</a><a href="/#about">About</a><a href="/products.html">Products</a><a href="/inner-edit.html">The Inner Edit</a><a href="/coaching.html">Coaching</a><a href="/#contact">Contact</a></div></details>
 </nav>
 
 <!-- HERO -->
@@ -349,7 +358,7 @@
           <span class="feature-price"><sup>$</sup>1,400</span>
           <span class="feature-price-label">Founding rate · limited spots</span>
         </div>
-        <a class="btn-arrow" href="coaching.html">Claim It Now</a>
+        <a class="btn-arrow" href="/coaching.html">Claim It Now</a>
       </div>
     </div>
   </div>
@@ -423,7 +432,7 @@
 <!-- MODAL -->
 <div class="modal-overlay" id="modalOverlay">
   <div class="modal">
-    <button class="modal-close" id="closeModal">✕</button>
+    <button class="modal-close" id="closeModal" aria-label="Close card preview">✕</button>
     <div class="modal-header">
       <h2 class="modal-title">The Rewire <em>Deck</em> — All 61 Cards</h2>
       <p class="modal-subtitle">Browse by category — each card includes the science, a core insight and a daily repeatable practice</p>
@@ -507,19 +516,11 @@
 <footer>
   <div class="footer-bottom">
     <span class="footer-copy">© 2026 Zahra Fannane LLC. All rights reserved.</span>
-    <a class="footer-back" href="index.html">← Back to main site</a>
+    <a class="footer-back" href="/">← Back to main site</a>
   </div>
 </footer>
 
 <script>
-  const dot=document.getElementById("cursorDot"),ring=document.getElementById("cursorRing");
-  let mx=0,my=0,rx=0,ry=0;
-  document.addEventListener("mousemove",e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+"px";dot.style.top=my+"px";});
-  (function anim(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;ring.style.left=rx+"px";ring.style.top=ry+"px";requestAnimationFrame(anim);})();
-  document.querySelectorAll("a,button").forEach(el=>{
-    el.addEventListener("mouseenter",()=>{ring.style.width="50px";ring.style.height="50px";ring.style.opacity="1";});
-    el.addEventListener("mouseleave",()=>{ring.style.width="30px";ring.style.height="30px";ring.style.opacity=".4";});
-  });
   const nav=document.getElementById("mainNav");
   window.addEventListener("scroll",()=>nav.classList.toggle("scrolled",window.scrollY>60));
 
@@ -552,6 +553,18 @@
     entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");obs.unobserve(e.target);}});
   },{threshold:.1});
   document.querySelectorAll(".reveal").forEach(el=>obs.observe(el));
+</script>
+<script>
+(() => {
+  const menu = document.querySelector(".mobile-navigation");
+  if (!menu) return;
+  menu.addEventListener("click", event => { if (event.target.closest("a")) menu.open = false; });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); }
+  });
+  document.addEventListener("pointerdown", event => { if (menu.open && !menu.contains(event.target)) menu.open = false; });
+  window.matchMedia("(max-width:1100px)").addEventListener?.("change", () => { menu.open = false; });
+})();
 </script>
 </body>
 </html>
