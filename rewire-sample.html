@@ -45,7 +45,7 @@
       .layout { grid-template-columns:1fr; }
       .visual { padding:12px; }
       .portraits { gap:7px; }
-      .portraits img { height:clamp(115px,35vw,170px); object-fit:cover; object-position:center 28%; }
+      .portraits img { height:clamp(115px,35vw,170px); object-fit:cover; object-position:center top; }
       .form-panel { padding:23px clamp(14px,4vw,28px) 20px; }
     }
   </style>
@@ -68,7 +68,7 @@
           <div class="form-window">
             <iframe class="signup-frame" title="Sign up for the five free Rewire Deck cards" src="https://subscribe-forms.beehiiv.com/v3/forms/0684b13f-26c2-4b04-91f7-996c08305642"></iframe>
           </div>
-          <p class="fallback"><a href="https://subscribe-forms.beehiiv.com/v3/forms/0684b13f-26c2-4b04-91f7-996c08305642" target="_blank" rel="noopener">Open the signup form in a new tab</a></p>
+          <p class="fallback">Trouble with the form? <a href="mailto:contact@zahrafannane.com?subject=Five%20free%20Rewire%20Deck%20cards">Email Zahra</a></p>
         </div>
       </section>
     </div>
@@ -81,7 +81,7 @@
     const frame = document.querySelector('.signup-frame');
     const windowBox = frame.parentElement;
     const formOrigin = new URL(frame.src).origin;
-    let formHeight = 390;
+    const formHeight = 390;
     function fitForm() {
       const width = windowBox.clientWidth;
       if (!width) return;
