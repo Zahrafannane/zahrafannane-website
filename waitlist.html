@@ -151,23 +151,8 @@
   }
   .form-submit:hover { background:var(--gold); }
 
-  /* Success message */
-  .form-success {
-    display: none;
-    text-align: center; padding: 40px 20px;
-  }
-  .form-success-icon {
-    font-size: 36px; margin-bottom:20px; display:block;
-  }
-  .form-success-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 28px; font-weight:300; color:var(--text);
-    margin-bottom:12px;
-  }
-  .form-success-title em { font-style:italic; color:var(--gold); }
-  .form-success-text {
-    font-size: 13px; font-weight:300; line-height:1.8; color:var(--text-mid);
-  }
+  .form-help { margin-top:16px; font-size:13px; line-height:1.7; color:var(--text-mid); }
+  .form-help a { color:inherit; text-decoration:underline; overflow-wrap:anywhere; }
 
   /* FOOTER */
   footer {
@@ -238,28 +223,28 @@
     <!-- RIGHT — Form -->
     <div class="waitlist-form-wrap">
 
-      <div id="formContent">
+      <form id="waitlistRequest" action="mailto:contact@zahrafannane.com?subject=Elevated%20Self%20Method%20waitlist" method="post" enctype="text/plain">
         <h2 class="form-title">Join the <em>Waitlist</em></h2>
-        <p class="form-sub">No spam. Just the information that matters.</p>
+        <p class="form-sub">Fill in your details, then send the request from your email app.</p>
 
         <div class="form-group">
-          <label class="form-label">First Name</label>
-          <input class="form-input" type="text" id="firstName" placeholder="Your first name" required/>
+          <label class="form-label" for="firstName">First Name</label>
+          <input class="form-input" type="text" id="firstName" name="First name" autocomplete="given-name" placeholder="Your first name" required/>
         </div>
 
         <div class="form-group">
-          <label class="form-label">Last Name</label>
-          <input class="form-input" type="text" id="lastName" placeholder="Your last name" required/>
+          <label class="form-label" for="lastName">Last Name</label>
+          <input class="form-input" type="text" id="lastName" name="Last name" autocomplete="family-name" placeholder="Your last name" required/>
         </div>
 
         <div class="form-group">
-          <label class="form-label">Email</label>
-          <input class="form-input" type="email" id="email" placeholder="Your email address" required/>
+          <label class="form-label" for="email">Email</label>
+          <input class="form-input" type="email" id="email" name="Email" autocomplete="email" placeholder="Your email address" required/>
         </div>
 
         <div class="form-group">
-          <label class="form-label">What brings you here?</label>
-          <select class="form-select" id="reason">
+          <label class="form-label" for="reason">What brings you here? (optional)</label>
+          <select class="form-select" id="reason" name="Reason">
             <option value="" disabled selected>Select one</option>
             <option value="stuck">I keep getting the same results</option>
             <option value="patterns">I want to understand my patterns</option>
@@ -270,17 +255,9 @@
           </select>
         </div>
 
-        <button class="form-submit" onclick="submitWaitlist()">Reserve My Spot</button>
-      </div>
-
-      <!-- Success -->
-      <div class="form-success" id="formSuccess">
-        <span class="form-success-icon">✦</span>
-        <h3 class="form-success-title">You're on the <em>list.</em></h3>
-        <p class="form-success-text">
-          You'll be the first to know when The Elevated Self Method™ launches — including founding member pricing. Watch your inbox.
-        </p>
-      </div>
+        <button class="form-submit" type="submit">Open waitlist email</button>
+        <p class="form-help">You can also email your request directly to <a href="mailto:contact@zahrafannane.com?subject=Elevated%20Self%20Method%20waitlist">contact@zahrafannane.com</a>.</p>
+      </form>
 
     </div>
   </div>
@@ -293,30 +270,16 @@
 </footer>
 
 <script>
-  function submitWaitlist() {
-    const firstName = document.getElementById('firstName').value;
-    const lastName = document.getElementById('lastName').value;
-    const email = document.getElementById('email').value;
-    const reason = document.getElementById('reason').value;
-
-    if (!firstName || !email) {
-      alert('Please fill in your name and email.');
-      return;
-    }
-
-    // Send via mailto
-    const subject = encodeURIComponent('Waitlist — The Elevated Self Method™');
-    const body = encodeURIComponent(
-      'Name: ' + firstName + ' ' + lastName + '\n' +
-      'Email: ' + email + '\n' +
-      'What brings them: ' + reason
-    );
-    window.location.href = 'mailto:contact@zahrafannane.com?subject=' + subject + '&body=' + body;
-
-    // Show success
-    document.getElementById('formContent').style.display = 'none';
-    document.getElementById('formSuccess').style.display = 'block';
-  }
+  const waitlist = document.getElementById('waitlistRequest');
+  waitlist.addEventListener('submit', event => {
+    event.preventDefault();
+    const fields = new FormData(waitlist);
+    const name = `${fields.get('First name').trim()} ${fields.get('Last name').trim()}`;
+    const lines = ["I'd like to join the Elevated Self Method waitlist.", '', name, fields.get('Email').trim()];
+    const reason = document.getElementById('reason');
+    if (reason.value) lines.push('', reason.selectedOptions[0].textContent);
+    window.location.href = `${waitlist.action}&body=${encodeURIComponent(lines.join('\r\n'))}`;
+  });
 </script>
 </body>
 </html>

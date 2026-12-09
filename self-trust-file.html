@@ -32,9 +32,7 @@
   .stf-form-block{background:var(--white); border:1px solid var(--gold-line); padding:34px 30px; max-width:460px;}
   .stf-form-block h2{font-family:'Cormorant Garamond',serif; font-weight:500; font-size:24px; margin-bottom:6px;}
   .stf-form-block p.small{font-size:13.5px; font-weight:300; color:var(--text-light); margin-bottom:20px;}
-  /* BEEHIIV-EMBED-START — paste the beehiiv subscribe form embed script below this line and delete the fallback link */
-  /* BEEHIIV-EMBED-END */
-  .stf-fallback{display:inline-flex; align-items:center; justify-content:center; width:100%; font-size:11px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--white); background:var(--gold); padding:18px 20px; text-decoration:none; transition:opacity .3s;}
+  .stf-fallback{display:inline-flex; align-items:center; justify-content:center; width:100%; font-size:12px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--text); background:var(--gold); padding:18px 20px; text-decoration:none; transition:opacity .3s;}
   .stf-fallback:hover{opacity:.85;}
   .stf-note{font-size:12px; font-weight:300; color:var(--text-light); margin-top:14px; text-align:center;}
   .stf-sig{margin-top:34px; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:18px; color:var(--text-mid);}
@@ -66,13 +64,52 @@
 
       <div class="stf-form-block">
         <h2>Get the file</h2>
-        <p class="small">Tell me where to send it. It arrives in your inbox within a minute.</p>
+        <p class="small" aria-live="polite">Sign up below to open your download page and save the free PDF.</p>
         <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="3771c00a-cc53-4ac9-8bda-f4ba7ba9e0ea"></script>
+        <div id="stf-returning" hidden>
+          <a class="stf-fallback" href="/self-trust-thanks.html">Open my Self-Trust download</a>
+        </div>
         <p class="stf-note">Free. No spam &mdash; just the file and an occasional letter worth reading.</p>
       </div>
 
       <div class="stf-sig">&mdash; Zahra</div>
     </div>
   </div>
+  <script>
+    (() => {
+      const block = document.querySelector('.stf-form-block');
+      const embed = block.querySelector('script[data-beehiiv-form]');
+      const formId = embed.dataset.beehiivForm;
+      const formOrigin = 'https://subscribe-forms.beehiiv.com';
+      const confirmation = "You're in. The Self-Trust File is on its way to your inbox — check your email.";
+
+      function showReturningDownload() {
+        if (embed.dataset.bhvSuppressed !== 'subscribed') return;
+        block.querySelector('.small').textContent = "You're already subscribed. Your Self-Trust PDF is ready.";
+        document.getElementById('stf-returning').hidden = false;
+      }
+      embed.addEventListener('beehiiv:form-suppressed', event => {
+        if (event.target === embed && event.detail?.formId === formId && event.detail.reason === 'subscribed') {
+          showReturningDownload();
+        }
+      });
+      showReturningDownload();
+
+      window.addEventListener('message', event => {
+        if (event.origin !== formOrigin || event.data?.type !== 'beehiiv:success-toast') return;
+        const frame = block.querySelector('iframe');
+        if (!frame || event.source !== frame.contentWindow) return;
+        const url = new URL(frame.src, location.href);
+        if (url.origin !== formOrigin || url.pathname !== '/v3/forms/' + formId) return;
+
+        const template = event.data.payload?.templateString;
+        if (typeof template !== 'string') return;
+        const toast = new DOMParser().parseFromString(template, 'text/html').getElementById('beehiiv-toast');
+        if (toast?.textContent.replace(/\s+/g, ' ').trim() === confirmation) {
+          window.location.assign('/self-trust-thanks.html');
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
