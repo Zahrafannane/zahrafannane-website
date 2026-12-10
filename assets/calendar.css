@@ -1,0 +1,64 @@
+.calendar-feature {
+  background: var(--ivory);
+  border-block: 1px solid var(--rule);
+  padding-block: clamp(32px, 4.5vw, 66px);
+}
+.calendar-feature-inner,
+.calendar-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 78px);
+}
+.calendar-feature h2 {
+  font-size: clamp(44px, 4.8vw, 68px);
+}
+.calendar-feature h2 + p,
+.calendar-intro .intro {
+  max-width: 35em;
+  margin-top: 18px;
+}
+.calendar-feature .actions { margin-top: 22px; }
+.calendar-feature-image { display: block; }
+.calendar-feature-image img {
+  display: block;
+  width: 100%;
+  max-height: 290px;
+  object-fit: contain;
+}
+.calendar-opening {
+  padding-block: clamp(38px, 6.5vw, 94px);
+  background: var(--ivory);
+}
+.calendar-layout { grid-template-columns: minmax(0, .95fr) minmax(0, 1.15fr); }
+.calendar-intro h1 { font-size: clamp(55px, 6vw, 92px); }
+.calendar-title-words { white-space: nowrap; }
+.calendar-intro h1 em { display: block; color: var(--berry); }
+.calendar-downloads {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 28px;
+}
+.calendar-format { display: grid; gap: 6px; }
+.calendar-format small { font-size: 14px; color: var(--ink); }
+.calendar-print { margin-top: 20px; max-width: 33em; }
+.calendar-art { margin: 0; }
+.calendar-art > a { display: block; }
+.calendar-art img { display: block; width: 100%; height: auto; }
+.calendar-art figcaption { margin-top: 12px; }
+@media (max-width: 760px) {
+  .calendar-feature-inner,
+  .calendar-layout { grid-template-columns: minmax(0, 1fr); }
+  .calendar-feature-image img { max-height: 230px; }
+  .calendar-opening { padding-top: 32px; }
+  .calendar-intro .intro { margin-top: 14px; }
+  .calendar-art { max-width: 590px; }
+}
+@media (max-width: 460px) {
+  .calendar-downloads { flex-direction: column; gap: 12px; }
+  .calendar-format { width: 100%; }
+  .calendar-format .button { justify-content: flex-start; }
+  .calendar-format small { padding-left: 2px; }
+}
