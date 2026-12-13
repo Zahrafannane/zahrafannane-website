@@ -1,0 +1,54 @@
+.session-method {
+  display: grid;
+  grid-template-columns: minmax(0, .83fr) minmax(0, 1.17fr);
+  grid-template-areas: "portrait copy";
+  align-items: center;
+  gap: clamp(36px, 7vw, 100px);
+}
+
+.session-method-copy { grid-area: copy; max-width: 36em; }
+.session-method-copy h2 { margin-bottom: 24px; }
+.session-method-copy h2 em { color: var(--berry); }
+
+.session-closeup,
+.session-invitation-portrait {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border: 1px solid var(--rule);
+}
+
+.session-closeup {
+  grid-area: portrait;
+  justify-self: center;
+  max-width: 410px;
+  aspect-ratio: 4 / 5;
+  object-position: center 29%;
+}
+
+.session-invitation-portrait {
+  margin-top: 30px;
+  max-width: 440px;
+  aspect-ratio: 1 / 1;
+  object-position: center 40%;
+}
+
+.session-application-intro { margin-top: 20px; max-width: 42em; }
+
+@media (max-width: 760px) {
+  .session-method {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "copy" "portrait";
+    gap: 28px;
+  }
+  .session-closeup { aspect-ratio: 6 / 5; object-position: center 25%; }
+  #sessions { grid-template-columns: minmax(0, 1fr); }
+  #sessions > div:first-child { display: contents; }
+  #sessions > div:first-child > .eyebrow { margin-bottom: 0; }
+  #sessions > div:last-child { grid-row: 3; }
+  .session-invitation-portrait {
+    grid-row: 4;
+    justify-self: center;
+    margin-top: 0;
+  }
+}
