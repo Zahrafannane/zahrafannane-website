@@ -5,52 +5,6 @@
       <a class="wordmark" href="/" aria-label="Zahra Fannane, home">Zahra <i>Fannane</i></a>
       <div class="desktop-links"><a href="/#about">About</a><a href="/coaching.html">Private Sessions</a><a href="/products.html">Shop</a><a href="/inner-edit.html">The Inner Edit</a></div><a class="button nav-book" href="/apply.html" >Apply for private coaching</a>
       <details class="mobile-navigation"><summary>Menu <span aria-hidden="true">☰</span></summary><div class="mobile-links"><a href="/">Home</a><a href="/#about">About</a><a href="/coaching.html">Private Sessions</a><a href="/products.html">Shop</a><a href="/inner-edit.html">The Inner Edit</a><a href="/rewire-sample">Get the 5 free cards</a><a href="/#contact">Contact</a><a href="/apply.html">Apply for private coaching</a></div></details></nav></header><main id="main"><section class="wrap signup-grid journal-grid"><div class="journal-stage"><img class="" src="/assets/self-trust-file-cover-v2.jpg" alt="Cover of Zahra’s Self-Trust File journal" loading="eager" decoding="async"></div><div class="signup-copy">
-<p class="eyebrow">Free seven-night journal</p><h1>The Self-Trust <em>File</em></h1><p class="intro">Three prompts a night. Notice a boundary you held, a promise you kept, and something you did even though it felt uncomfortable.</p><div class="stf-form-block">
-        <h2>Get your free PDF</h2>
-        <p class="small" aria-live="polite">Join The Inner Edit to open your download.</p>
-        <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="3771c00a-cc53-4ac9-8bda-f4ba7ba9e0ea"></script>
-        <div id="stf-returning" hidden>
-          <a class="stf-fallback" href="/self-trust-thanks.html">Open my Self-Trust File download</a>
-        </div>
-        <p class="stf-note">Unsubscribe anytime.</p>
-      </div></div></section></main><footer class="foot"><div class="foot-inner"><a class="wordmark" href="/">Zahra <i>Fannane</i></a>
+<p class="eyebrow">Free seven-night journal</p><h1>The Self-Trust <em>File</em></h1><p class="intro">Three prompts a night. Notice a boundary you held, a promise you kept, and something you did even though it felt uncomfortable.</p><div class="stf-form-block"><p>Join The Inner Edit for the full seven-night journal. Start tonight with one promise you kept to yourself, however small.</p><div class="actions"><a class="button primary" href="/rewire-sample?gift=journal">Subscribe for the free journal</a></div></div></div></section></main><footer class="foot"><div class="foot-inner"><a class="wordmark" href="/">Zahra <i>Fannane</i></a>
     <nav aria-label="Footer"><a href="/#about">About</a><a href="/#offerings">Ways to start</a><a href="/products.html#rewire-deck">The Rewire Deck</a><a href="/wallpapers.html">Wallpapers</a><a href="/inner-edit.html">The Inner Edit</a><a href="/#contact">Contact</a></nav>
-    <small>© 2026 Zahra Fannane LLC. All rights reserved.</small></div></footer><script>
-    (() => {
-      const block = document.querySelector('.stf-form-block');
-      const embed = block.querySelector('script[data-beehiiv-form]');
-      const formId = embed.dataset.beehiivForm;
-      const formOrigin = 'https://subscribe-forms.beehiiv.com';
-      const confirmations = new Set([
-        "You're in. The Self-Trust File is on its way to your inbox — check your email.",
-        "Your Self-Trust File is ready. Open the download page to save your PDF."
-      ]);
-
-      function showReturningDownload() {
-        if (embed.dataset.bhvSuppressed !== 'subscribed') return;
-        block.querySelector('.small').textContent = "You're already subscribed. Your Self-Trust PDF is ready.";
-        document.getElementById('stf-returning').hidden = false;
-      }
-      embed.addEventListener('beehiiv:form-suppressed', event => {
-        if (event.target === embed && event.detail?.formId === formId && event.detail.reason === 'subscribed') {
-          showReturningDownload();
-        }
-      });
-      showReturningDownload();
-
-      window.addEventListener('message', event => {
-        if (event.origin !== formOrigin || event.data?.type !== 'beehiiv:success-toast') return;
-        const frame = block.querySelector('iframe');
-        if (!frame || event.source !== frame.contentWindow) return;
-        const url = new URL(frame.src, location.href);
-        if (url.origin !== formOrigin || url.pathname !== '/v3/forms/' + formId) return;
-
-        const template = event.data.payload?.templateString;
-        if (typeof template !== 'string') return;
-        const toast = new DOMParser().parseFromString(template, 'text/html').getElementById('beehiiv-toast');
-        if (toast && confirmations.has(toast.textContent.replace(/\s+/g, ' ').trim())) {
-          window.location.assign('/self-trust-thanks.html');
-        }
-      });
-    })();
-  </script><script src="/assets/navigation.js" defer></script></body></html>
+    <small>© 2026 Zahra Fannane LLC. All rights reserved.</small></div></footer><script src="/assets/navigation.js" defer></script></body></html>

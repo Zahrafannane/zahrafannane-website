@@ -1,0 +1,59 @@
+.offer-story { padding-block:clamp(44px,6vw,88px); background:#f6ebdf; }
+.offer-story-inner { display:grid; grid-template-columns:minmax(0,.86fr) minmax(0,1fr); align-items:center; gap:clamp(38px,8vw,116px); }
+.offer-story-inner > div { max-width:32em; }
+.offer-story-inner > img { display:block; width:100%; max-width:452px; height:auto; aspect-ratio:4/5; object-fit:cover; object-position:50% 37%; justify-self:center; border:1px solid var(--rule); }
+.offer-story h2 { margin:0 0 22px; }
+.offer-story h2 em { color:var(--berry); }
+.offer-story p + p { margin-top:16px; }
+.practice-story { background:var(--wine); }
+.practice-story h2 em { color:var(--gold-light); }
+.practice-story .offer-story-inner { grid-template-columns:minmax(0,1fr) minmax(0,.76fr); }
+.practice-story .offer-story-inner > img { max-width:335px; aspect-ratio:4/5; object-position:50% 1%; }
+.practice-story blockquote { margin:24px 0 0; padding:0 0 0 18px; border-left:1px solid var(--gold); color:var(--gold-light); font:italic 500 clamp(24px,2.45vw,37px)/1.16 var(--serif); }
+@media (max-width:760px) {
+  .offer-story-inner,.practice-story .offer-story-inner { grid-template-columns:1fr; gap:26px; }
+  .offer-story-inner > img { width:100%; max-width:430px; aspect-ratio:6/5; object-position:center 28%; }
+  .offer-story-inner > div { grid-row:1; }
+  .practice-story .offer-story-inner > img { max-width:330px; aspect-ratio:5/6; }
+}
+
+.upcoming-program { padding-block:clamp(38px,5vw,70px); }
+.upcoming-program h2 { margin-bottom:16px; }
+.upcoming-program h2 em { color:var(--berry); }
+.upcoming-program > p:last-child { max-width:40em; }
+.hat-cover { position:relative; width:100%; max-width:452px; justify-self:center; isolation:isolate; border:1px solid var(--rule); }
+.hat-cover img { width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; object-position:center 34%; display:block; }
+.hat-cover::after { content:""; position:absolute; inset:40% 0 0; background:linear-gradient(transparent,rgba(31,19,23,.56) 55%,rgba(27,16,23,.92)); z-index:0; pointer-events:none; }
+.hat-cover #hat-headline { position:absolute; z-index:1; inset:auto 6.5% 5.5%; color:#fffaf2; font:500 clamp(32px,3.3vw,51px)/1.01 var(--serif); letter-spacing:-.035em; margin:0; text-wrap:balance; }
+.hat-cover #hat-headline em { display:block; color:#f9e1b1; }
+.hat-note .note-lead { font:500 clamp(32px,3.3vw,50px)/1.05 var(--serif); color:var(--wine); max-width:21ch; text-wrap:balance; }
+.relationship-note { padding-block:clamp(44px,6vw,84px); }
+.relationship-note p+p { margin-top:16px; }
+.relationship-note h2 em { color:var(--berry); }
+@media (max-width:760px) {
+  #a-note-from-zahra .hat-cover { grid-row:1; }
+  #a-note-from-zahra .hat-note { grid-row:2; }
+  .hat-cover img { aspect-ratio:4/5; }
+}
+
+/* Keep the original framing of the portrait and give the words room below her face. */
+#a-note-from-zahra .hat-cover img { aspect-ratio:auto; height:auto; object-fit:contain; }
+.coach-intro-detail { max-width:31em; margin-top:1em; }
+.affirmation-display { display:block; justify-self:center; width:min(100%,520px); height:auto; }
+.affirmation-invitation { display:grid; grid-template-columns:minmax(0,.65fr) minmax(0,1fr); gap:clamp(28px,6vw,80px); align-items:center; }
+.affirmation-invitation > img { width:100%; max-width:260px; height:auto; justify-self:center; }
+.affirmation-invitation .fine { margin-top:12px; }
+.affirmation-invitation + details { margin-top:32px; }
+.affirmation-art { padding:clamp(14px,2.6vw,40px); }
+.affirmation-art > img { display:block; width:min(100%,310px); height:auto; border:1px solid var(--rule); }
+@media(min-width:761px) {
+  .coach-hero { grid-template-areas:"portrait introduction"; }
+  .coach-hero .hero-copy { grid-area:introduction; justify-self:start; padding-inline:clamp(32px,5vw,78px) var(--gutter); }
+  .coach-hero .coach-art { grid-area:portrait; }
+}
+@media(max-width:760px) {
+  .affirmation-display { width:min(86%,360px); grid-row:1; }
+  .affirmation-invitation { grid-template-columns:1fr; gap:24px; }
+  .affirmation-invitation > img { max-width:200px; }
+  .affirmation-art > img { width:min(100%,160px); }
+}

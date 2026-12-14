@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Find your page | Zahra Fannane</title><link rel="stylesheet" href="/assets/zahra.css"></head>
+<body><main class="wrap section"><a class="wordmark" href="/">Zahra <i>Fannane</i></a><h1>Looking for your <em>free gift?</em></h1>
+<p>A subscriber link can get you back to your download.</p><ul><li><a href="/rewire-sample">Five Rewire Deck cards</a></li><li><a href="/free-affirmations.html">Five affirmation cards</a></li><li><a href="/rewire-sample?gift=calendar">2027 Vision Board Calendar</a></li><li><a href="/rewire-sample?gift=journal">The Self-Trust File</a></li></ul><p><a href="/">Return to the homepage</a></p></main>
+<script>
+const oldFiles = {
+  'rewire-deck-five-card-sample.pdf': 'rewire',
+  'rewire-deck-five-screen-cards.zip': 'rewire',
+  'affirmation-cards-five-card-sample.pdf': 'affirmations',
+  'affirmation-wallpapers.zip': 'affirmations',
+  'five-new-thoughts.zip': 'affirmations',
+  'vision-board-calendar-2027-a4.pdf': 'calendar',
+  'vision-board-calendar-2027-us-letter.pdf': 'calendar',
+  'self-trust-file-x7k2.pdf': 'journal'
+};
+const path = location.pathname;
+const name = path.split('/').pop();
+if (path.startsWith('/assets/wallpaper-previews/')) {
+  location.replace('/free-affirmations.html');
+} else if (path.startsWith('/assets/files/') && Object.hasOwn(oldFiles, name)) {
+  location.replace(oldFiles[name] === 'affirmations' ? '/free-affirmations.html' : '/rewire-sample?gift=' + oldFiles[name]);
+}
+</script></body></html>
