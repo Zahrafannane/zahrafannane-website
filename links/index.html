@@ -12,12 +12,10 @@
     body { min-height: 100svh; background: linear-gradient(160deg, var(--rose) 0%, var(--ivory) 48%, var(--paper) 100%); }
     main { width: min(100% - 40px, 450px); margin: 0 auto; padding: clamp(24px, 6vh, 64px) 0 40px; }
     .portrait { width: clamp(88px, 15vh, 132px); aspect-ratio: 4/5; margin: 0 auto 15px; object-fit: cover; object-position: 50% 28%; border: 1px solid var(--rule); border-radius: 50% 50% 3px 3px; }
-    h1 { text-align: center; font-size: clamp(43px, 10vw, 62px); color: var(--wine); }
     .bio-links { display: grid; gap: 11px; margin-top: 26px; }
     .bio-links a { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 14px; padding: 15px 19px; border: 1px solid var(--rule); background: var(--paper); color: var(--wine); text-decoration: none; }
     .bio-links a:first-child { background: var(--wine); color: var(--paper); }
     .bio-links strong { display: block; font: 500 clamp(24px, 5.8vw, 29px)/1.09 var(--serif); }
-    .bio-links small { display: block; margin-top: 4px; font-size: 14px; line-height: 1.45; }
     .arrow { color: var(--bronze); font-size: 20px; }
     .bio-links a:first-child .arrow { color: var(--gold-light); }
     .bio-links a:hover strong, .bio-links a:focus-visible strong { text-decoration: underline; text-underline-offset: .14em; }
@@ -25,20 +23,19 @@
 </head>
 <body>
   <main>
-    <img class="portrait" src="/assets/zahra-rose.webp" alt="" width="132" height="165">
-    <h1>Zahra <em>Fannane</em></h1>
+    <img class="portrait" src="/assets/zahra-rose.webp" alt="Zahra Fannane" width="132" height="165">
     <nav class="bio-links" aria-label="Zahra’s links">
       <a href="/products.html#pedestal">
-        <span><strong>The Pedestal workbook</strong><small>Seven days of making room for your needs.</small></span><span class="arrow" aria-hidden="true">↗</span>
+        <strong>The Pedestal workbook</strong><span class="arrow" aria-hidden="true">↗</span>
       </a>
       <a href="/rewire-sample">
-        <span><strong>Get 5 free Rewire Deck cards</strong><small>Subscribe to download one card from each category.</small></span><span class="arrow" aria-hidden="true">↗</span>
+        <strong>Get 5 free Rewire Deck cards</strong><span class="arrow" aria-hidden="true">↗</span>
       </a>
       <a href="/products.html#rewire-deck">
-        <span><strong>The full Rewire Deck</strong><small>Explore all 61 digital cards.</small></span><span class="arrow" aria-hidden="true">↗</span>
+        <strong>The full Rewire Deck</strong><span class="arrow" aria-hidden="true">↗</span>
       </a>
       <a href="/">
-        <span><strong>Visit my website</strong><small>Private sessions, letters, and more from Zahra.</small></span><span class="arrow" aria-hidden="true">↗</span>
+        <strong>Visit my website</strong><span class="arrow" aria-hidden="true">↗</span>
       </a>
     </nav>
   </main>
