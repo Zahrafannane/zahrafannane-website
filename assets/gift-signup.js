@@ -18,7 +18,7 @@
     calendar: {
       title: 'Get the free 2027 Vision Board Calendar.',
       heading: 'Your free <em>Vision Board Calendar.</em>',
-      description: 'Make a little room this month for something you look forward to. Get the 2027 printable calendar in US Letter and A4, with a quote and an affirmation each month. Your download also includes The Self-Trust File.',
+      description: 'Make a little room this month for something you look forward to. Get the 2027 fillable calendar in US Letter and A4, with an affirmation and a reflection question each month. Your download also includes The Self-Trust File.',
       member: 'Claim my calendar',
       slug: '2027-vision-board-calendar'
     },
